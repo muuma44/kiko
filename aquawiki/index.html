@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Aquawiki</title>
+  <link rel="stylesheet" href="css/style-welcome.css">
+  <link rel="stylesheet" href="css/underwater.css">
+</head>
+<body class="welcome-bg">
+
+  <div class="welcome-container">
+    <div class="logo-wrapper">
+      <img src="img/logo.png" alt="Aquawiki Logo" class="welcome-logo">
+    </div>
+
+    <h1 class="welcome-title">WELCOME TO AQUAWIKI</h1>
+
+    <!-- Direct relative link into the animals directory -->
+    <a href="animals/dolphin.html" class="explore-btn">TAP HERE TO START EXPLORING</a>
+  </div>
+
+  <script src="js/script-welcome.js"></script>
+  <script src="js/script-dolphin.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    let wrapper = document.querySelector('.page-slide-wrap');
+    if (!wrapper) {
+      wrapper = document.createElement('div');
+      wrapper.className = 'page-slide-wrap';
+      while (document.body.firstChild) {
+        wrapper.appendChild(document.body.firstChild);
+      }
+      document.body.appendChild(wrapper);
+    }
+
+    const animalLinks = document.querySelectorAll('a[href]');
+    
+    animalLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetUrl = link.getAttribute('href');
+
+        if (!targetUrl || targetUrl.startsWith('#') || targetUrl.startsWith('http')) return;
+
+        e.preventDefault();
+
+        wrapper.classList.add('slide-up-exit');
+
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 550);
+      });
+    });
+  });
+</script>
+</body>
+</html>
